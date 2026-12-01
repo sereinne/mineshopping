@@ -97,3 +97,19 @@ window.setupMissttPortrait = () => {
 
   chooseOutfit().catch(() => {});
 };
+
+window.createCollectionOrder = ({items, newItemIds}) => {
+  const newest = new Set(Array.isArray(newItemIds) ? newItemIds : []);
+  const recent = [], rest = [];
+  for (const item of items) (newest.has(item.id) ? recent : rest).push(item);
+
+  function shuffle(list) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  }
+
+  return [...shuffle(recent), ...shuffle(rest)];
+};

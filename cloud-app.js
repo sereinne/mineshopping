@@ -176,8 +176,7 @@ function editNote(id){
 }
 main.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),r=e.target.closest('[data-remove]');if(a){const id=a.dataset.add;bag[id]=Math.min((bag[id]||0)+1,999);sync();localStorage.removeItem('mine-request');notice('已加入购物车');}const noteButton=e.target.closest('[data-note]');if(noteButton)editNote(noteButton.dataset.note);if(r){delete notes[r.dataset.remove];saveNotes();delete bag[r.dataset.remove];sync();localStorage.removeItem('mine-request');cart();}});
 (async()=>{data=await(await fetch('/catalog.json')).json();products=new Map(data.items.map(p=>[p.id,p]));
- const groups=[...new Set(data.items.map(p=>p.brand))].map(b=>data.items.filter(p=>p.brand===b));
- displayOrder=[];for(let i=0;i<Math.max(...groups.map(g=>g.length));i++)for(const group of groups)if(group[i])displayOrder.push(group[i]);
+ displayOrder=createCollectionOrder(data);
  const legacyPage=new URLSearchParams(location.search).get('page');
 try{localStorage.removeItem('meowfield-cart-sync')}catch{}
  sync({record:false});if((location.pathname==='/cart'||legacyPage==='cart'))cart();
